@@ -1,5 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import './App.css';
+import logo from './logo.svg';
+import './App.css';
 
 function App() {
   const canvasRef = useRef(null);
