@@ -1,13 +1,8 @@
 import React, { useRef, useEffect, useState } from 'react';
 import './App.css';
-import logo from './logo.svg';
-import './App.css';
 
 function App() {
   const canvasRef = useRef(null);
-  const [score, setScore] = useState(0);
-  const [lives, setLives] = useState(3);
-  const [gameOver, setGameOver] = useState(false);
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
@@ -139,7 +134,6 @@ function App() {
             alien.alive = false;
             bullets.splice(bIndex, 1);
             currentScore += 10;
-            setScore(currentScore);
           }
         });
       });
@@ -148,9 +142,7 @@ function App() {
       aliens.forEach((alien) => {
         if (alien.alive && alien.y + alien.height >= player.y) {
           currentLives = 0;
-          setLives(0);
           isGameOver = true;
-          setGameOver(true);
         }
       });
 
